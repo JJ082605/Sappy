@@ -1,7 +1,23 @@
+<div align="center">
+
 # Sappy
-Login for use: testuser00@gmail.com
-Password: 123456
+
 **A privacy-first bedside companion for patients, and a prioritized request dashboard for the nurses who care for them.**
+
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)
+![three.js](https://img.shields.io/badge/three.js-R3F-000000?logo=threedotjs&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Realtime-3FCF8E?logo=supabase&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-Qwen%203.5%204B-000000?logo=ollama&logoColor=white)
+
+[Live nurse dashboard](https://ten-zeta-31.vercel.app) · [Features](#-features) · [How it works](#%EF%B8%8F-how-it-works) · [Getting started](#-getting-started) · [Project layout](#-project-layout)
+
+</div>
+
+---
 
 Sappy has two sides:
 
@@ -10,13 +26,13 @@ Sappy has two sides:
 
 ---
 
-## The problem
+## 🩺 The problem
 
 Today, a hospitalized patient who needs help has a call button. Every press looks the same at the nurses' station: a request for a glass of water and a patient who can't breathe arrive the same way, with no information about what's needed or how urgent it is.
 
 When several call lights go off at once, nurses have to walk to each room just to find out what the patient wants, and they can't prioritize until they get there. That costs time on routine requests, delays the urgent ones, and adds to the alarm fatigue and burnout that already weigh on nursing staff.
 
-## How Sappy helps
+## 💡 How Sappy helps
 
 | Without Sappy | With Sappy |
 |---|---|
@@ -30,7 +46,7 @@ When several call lights go off at once, nurses have to walk to each room just t
 
 ---
 
-## How it works
+## ⚙️ How it works
 
 ```
  BEDSIDE (patient device, all AI local)                       CLOUD                         NURSES
@@ -56,7 +72,7 @@ When several call lights go off at once, nurses have to walk to each room just t
 
 ---
 
-## Privacy by design
+## 🔒 Privacy by design
 
 - **The conversation stays on the device.** Speech recognition (Whisper), the language model (Qwen via Ollama) and the voice (Kokoro) all run locally. No audio and no transcript is sent anywhere.
 - **Only structured requests leave the room,** for example `{kind: nurse_call, category: bathroom, label: "help to the bathroom", tier: check soon}`. The patient's own words are never stored in the database.
@@ -66,7 +82,7 @@ When several call lights go off at once, nurses have to walk to each room just t
 
 ---
 
-## Features
+## ✨ Features
 
 **Nurse dashboard (web)**
 - **Alerts:** the most urgent open item, with a live waiting timer and its explanation (NEWS2 breakdown or patient request), plus **Mark complete**. Below it, an "Up next" queue (by tier, then wait time) where any item can be completed, a color-coded ward map, and a completed-vs-incomplete dial.
@@ -82,7 +98,7 @@ When several call lights go off at once, nurses have to walk to each room just t
 
 ---
 
-## Tech stack
+## 🧰 Tech stack
 
 | Area | Technology |
 |---|---|
@@ -99,7 +115,7 @@ When several call lights go off at once, nurses have to walk to each room just t
 
 ---
 
-## Repository layout
+## 📁 Project layout
 
 ```
 apps/
@@ -120,7 +136,7 @@ render.yaml           Render blueprint (simulator + NEWS2 worker)
 
 ---
 
-## Getting started
+## 🚀 Getting started
 
 ### Prerequisites
 - **Node 22.12+** (pnpm 12 is installed automatically through `packageManager`)
@@ -167,7 +183,7 @@ The bedside app plays the first patient (by ID) who has a bed, shown in its wind
 
 ---
 
-## Commands
+## 🛠️ Commands
 
 | Command | What it does |
 |---|---|
@@ -184,7 +200,7 @@ The bedside app plays the first patient (by ID) who has a bed, shown in its wind
 
 ---
 
-## Deployment
+## ☁️ Deployment
 
 - **Backend on Render:** **New → Blueprint** → this repo. `render.yaml` creates the vitals simulator and the NEWS2 worker. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` on both. `SIM_SPEED` (default `60`) sets the demo pace. Use a paid instance for demos, because free instances sleep.
 - **Nurse dashboard on Vercel:** import the repo with **Root Directory** `apps/nurse-web`, and keep "Include files outside the root directory" **on**. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. The build settings come from `apps/nurse-web/vercel.json`.
@@ -193,7 +209,7 @@ The bedside app plays the first patient (by ID) who has a bed, shown in its wind
 
 ---
 
-## Limitations and notes
+## ⚠️ Limitations and notes
 
 - **This is a hackathon prototype, not a medical device.** All patients are synthetic. Clinical staff should review the assistant's prompt, the emergency phrases and the tier mapping before any real use.
 - **Bedside authentication is simplified for the demo.** The app has no login: it uses the publishable key and two validated database functions. Real devices should each have their own login, limited to their own patient.
@@ -201,5 +217,5 @@ The bedside app plays the first patient (by ID) who has a bed, shown in its wind
 - **"Hey Sappy" sometimes triggers on similar-sounding phrases** ("hey Sammy", "hey happy"). A planned fix is to double-check the wake phrase with the speech-to-text model before responding.
 - **Hardware:** the 4B language model and the voice models need a reasonably modern machine. Measure performance on the actual bedside hardware.
 
-### Credits
+### 🙏 Credits
 Qwen 3.5 (Alibaba, Apache 2.0) · Kokoro-82M (Apache 2.0) · Whisper (OpenAI, MIT) · openWakeWord (Apache 2.0 code; non-commercial pre-trained data) · Silero VAD (MIT) · Synthea (Apache 2.0) · NEWS2 (Royal College of Physicians) · 3D companion model made with Meshy AI.
